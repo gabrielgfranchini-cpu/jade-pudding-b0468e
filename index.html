@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Aria Compressa · KPI</title>
+
+<!-- Web-app iPhone -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="Aria Compressa" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#0B1A23" />
+<link rel="apple-touch-icon" href="data:image/png;base64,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" />
+<link rel="icon" href="data:image/png;base64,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" />
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/prop-types@15/prop-types.min.js"></script>
+<script crossorigin src="https://unpkg.com/recharts@2.12.7/umd/Recharts.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+:root{
+  --ink:#0B1A23; --ink2:#12333F; --petrol:#0E7C86; --petrol-d:#0A5B63;
+  --air:#22A3B0; --energy:#E8833A; --bg:#EAEEF0; --card:#FFFFFF;
+  --line:#DCE4E7; --text:#0B1A23; --muted:#5A6F78;
+  --good:#1B9E63; --bad:#D6453F;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg)}
+.app{min-height:100vh;background:var(--bg);color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+.app ::selection{background:var(--petrol);color:#fff}
+#boot{min-height:100vh;display:grid;place-items:center;color:#5A6F78;font-family:'Inter',sans-serif}
+
+.hd{background:linear-gradient(165deg,#0B1A23 0%,#12333F 100%);color:#fff;
+  padding:calc(20px + env(safe-area-inset-top)) 28px 0;border-bottom:3px solid var(--petrol);position:sticky;top:0;z-index:20;}
+.hd__row{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;max-width:1320px;margin:0 auto;}
+.hd__brand{display:flex;gap:14px;align-items:center}
+.hd__mark{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(34,163,176,.16);color:var(--air);font-size:24px;line-height:1;border:1px solid rgba(34,163,176,.35)}
+.hd__eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8FB3BD;font-weight:600}
+.hd__title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;margin:2px 0 0;letter-spacing:-.01em}
+.hd__meta{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.hd__kpiDef{font-size:12.5px;color:#B9D2D9}
+.hd__kpiDef b{color:#fff;font-family:'JetBrains Mono',monospace}
+.ysel{display:flex;align-items:center;gap:8px;font-size:12px;color:#B9D2D9}
+.ysel select{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;color:#fff;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:6px 10px;cursor:pointer}
+.ysel--sm{color:var(--muted)} .ysel--sm select{padding:5px 9px;font-size:13px;color:var(--text);background:#fff;border:1px solid var(--line)}
+.ysel option{color:#0B1A23}
+.nav{display:flex;gap:4px;max-width:1320px;margin:16px auto 0;overflow-x:auto}
+.nav__btn{appearance:none;border:none;background:transparent;color:#A9C6CE;font-family:'Inter';
+  font-size:13.5px;font-weight:600;padding:11px 16px;cursor:pointer;border-bottom:2px solid transparent;transition:.15s;white-space:nowrap}
+.nav__btn:hover{color:#fff}
+.nav__btn.is-active{color:#fff;border-bottom-color:var(--air)}
+
+.main{max-width:1320px;margin:0 auto;padding:24px max(28px,env(safe-area-inset-right)) 40px max(28px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:20px}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(11,26,35,.04)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--muted)}
+.card--air::before{background:var(--air)} .card--energy::before{background:var(--energy)}
+.card--petrol::before{background:var(--petrol)} .card--plain::before{background:#B9C6CC}
+.card__eyebrow{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card__value{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;margin:8px 0 2px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;line-height:1.05}
+.card__sub{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+
+.insight{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:13px;color:var(--muted)}
+.insight b{color:var(--text);font-family:'JetBrains Mono',monospace}
+.insight__tag{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--petrol);background:rgba(14,124,134,.1);padding:3px 9px;border-radius:6px}
+.insight .sep{color:#C4D0D4}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(11,26,35,.04)}
+.panel__hd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.panel__title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;margin:0;letter-spacing:-.01em}
+.panel__hint{font-size:12px;color:var(--muted);margin:3px 0 0;max-width:62ch}
+.chart{width:100%;margin-top:6px}
+.recharts-cartesian-axis-tick text{font-family:'JetBrains Mono',monospace}
+
+.trend{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:26px;display:inline-flex;align-items:center;gap:6px}
+.trend--good{color:var(--good)} .trend--bad{color:var(--bad)} .trend--flat{color:var(--muted)}
+
+.hmWrap{overflow-x:auto;margin-top:8px}
+.hm{border-collapse:separate;border-spacing:3px;width:100%;font-family:'JetBrains Mono',monospace}
+.hm th{font-weight:600}
+.hm__corner{font-size:10.5px;color:var(--muted);text-align:left;padding:0 6px;text-transform:uppercase;letter-spacing:.08em}
+.hm__mh{font-size:11px;color:var(--muted);padding-bottom:4px}
+.hm__yh{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-left:8px}
+.hm__yl{font-size:13px;font-weight:600;color:var(--text);text-align:right;padding-right:8px;white-space:nowrap}
+.hm__cell{font-size:12px;text-align:center;padding:8px 4px;border-radius:6px;min-width:62px;cursor:pointer;transition:transform .1s,box-shadow .1s;font-weight:500}
+.hm__cell:hover{transform:scale(1.06);box-shadow:0 3px 10px rgba(11,26,35,.22);z-index:2;position:relative}
+.hm__cell.is-empty{background:#EEF2F4;cursor:default}
+.hm__cell.is-empty:hover{transform:none;box-shadow:none}
+.hm__cell.is-sel{outline:2.5px solid var(--ink);outline-offset:1px}
+.hm__yv{font-size:12.5px;font-weight:700;text-align:center;padding-left:8px}
+
+.legend{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.legend__bar{height:10px;width:200px;border-radius:5px;background:linear-gradient(90deg,rgb(27,158,99),rgb(242,169,59),rgb(214,69,63))}
+.legend__rng{font-family:'JetBrains Mono',monospace;margin-left:auto;color:var(--text)}
+
+.detail{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.detail__h{font-family:'Space Grotesk';font-weight:600;font-size:15px;margin-bottom:10px}
+.detail__g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mini{background:#F3F6F7;border-radius:10px;padding:10px 12px}
+.mini__l{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.mini__v{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:600;margin-top:3px;display:flex;align-items:center;gap:7px}
+
+.worst{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.worst__row{display:grid;grid-template-columns:24px 1fr 120px auto;align-items:center;gap:12px;padding:8px 6px;border-radius:8px;cursor:pointer;transition:.12s}
+.worst__row:hover{background:#F3F6F7}
+.worst__rk{font-family:'JetBrains Mono';font-weight:700;color:var(--muted);text-align:center}
+.worst__lbl{font-size:13.5px}.worst__lbl b{font-family:'JetBrains Mono'}
+.worst__track{height:8px;background:#EEF2F4;border-radius:5px;overflow:hidden}
+.worst__fill{display:block;height:100%;border-radius:5px}
+.worst__val{font-family:'JetBrains Mono';font-weight:700;font-size:13px}
+
+.save{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.saveTag{font-size:11.5px;font-weight:600;color:var(--muted)}
+.saveTag--saved{color:var(--good)} .saveTag--saving{color:var(--petrol)}
+.entry{overflow-x:auto}
+.etab{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.etab th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+.etab td{padding:6px 10px;border-bottom:1px solid #EDF1F2}
+.etab__mese{font-weight:600;white-space:nowrap}
+.inp{width:100%;max-width:170px;font-family:'JetBrains Mono',monospace;font-size:13.5px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--text);background:#fff;transition:.12s}
+.inp:focus{outline:none;border-color:var(--petrol);box-shadow:0 0 0 3px rgba(14,124,134,.14)}
+.inp::placeholder{color:#BAC6CB}
+.etab__kpi{font-family:'JetBrains Mono',monospace}
+.etab__chip{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.etab__na{color:#BAC6CB}
+.etab tfoot td{border-top:2px solid var(--line);border-bottom:none;padding-top:12px;font-weight:700}
+.etab__tot{font-family:'JetBrains Mono',monospace}
+.entry__foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+.entry__note{font-size:12px;color:var(--muted);margin:0;max-width:70ch}
+.entry__note code{font-family:'JetBrains Mono';background:#F3F6F7;padding:1px 6px;border-radius:5px;font-size:11.5px}
+.btn{appearance:none;border:none;cursor:pointer;font-family:'Inter';font-size:13px;font-weight:600;padding:9px 14px;border-radius:9px;transition:.12s;display:inline-flex;align-items:center;gap:6px}
+.btn--ghost{background:#F3F6F7;color:var(--muted);border:1px solid var(--line)}
+.btn--ghost:hover{background:#E9EFF0;color:var(--text)}
+.btn--petrol{background:var(--petrol);color:#fff}
+.btn--petrol:hover{background:var(--petrol-d)}
+
+.ft{max-width:1320px;margin:0 auto;padding:0 28px calc(28px + env(safe-area-inset-bottom));font-size:11.5px;color:var(--muted);text-align:center}
+:focus-visible{outline:2.5px solid var(--petrol);outline-offset:2px}
+
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.detail__g{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.hd{padding-left:16px;padding-right:16px}.main{padding-left:14px;padding-right:14px}.hd__title{font-size:21px}.cards{grid-template-columns:1fr}.card__value{font-size:25px}.ft{padding-left:16px;padding-right:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"><div id="boot">Caricamento…</div></div>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useMemo, useRef } = React;
+const { ResponsiveContainer, ComposedChart, LineChart, Line, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Cell } = Recharts;
+
+const MESI = ["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"];
+const MESI_FULL = ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
+
+const SEED = {
+  2015: { nm3:[2176417,1841427,1859183,1647943,1563547,1778414,1861400,1156204,1758410,1730709,1723544,1163038], kwh:[177100,226000,220900,214900,181000,223900,264700,153700,232000,235800,218500,140800] },
+  2016: { nm3:[1310076,1554986,1625398,1481946,1648112,1709437,1749728,1365485,1799648,1769672,1786340,1480793], kwh:[139000,203300,201000,188500,212300,221000,156800,109700,216000,235600,228900,182300] },
+  2017: { nm3:[1752453,1748543,1806658,1431634,1759502,2067908,1845200,1190698,1711483,1882390,1677466,1434741], kwh:[213100,225700,245600,184700,112300,169000,249600,150100,230000,234000,228400,194000] },
+  2018: { nm3:[1633561,1589761,1785396,1799542,1813349,1747966,1934825,1439589,1652532,2147695,1859072,1599160], kwh:[222800,221000,222200,118700,193700,170300,336000,200700,200600,277400,248100,209500] },
+  2019: { nm3:[1822101,1695113,1788345,1809720,1817756,1483177,1452531,1056950,2027172,2259479,2000266,1721522], kwh:[257700,233400,233700,246600,303300,206700,266800,152800,245700,312800,282700,245800] },
+  2020: { nm3:[1987520,1865220,1678380,1464439,2034652,1778035,2105132,1055424,1898623,2004412,1976223,1849870], kwh:[280100,249500,218500,91800,276400,243200,297800,134500,270100,285500,262100,248600] },
+  2021: { nm3:[1909793,2036887,2168996,2236772,2324606,2136083,2178863,1849763,2130965,2107739,2257001,1913874], kwh:[228800,273000,286200,251800,205900,203900,248400,129300,253000,188900,196800,152500] },
+  2022: { nm3:[1854684,1804112,2177276,1798584,2162083,2018716,1952310,1630461,2234138,2245863,2076837,1768129], kwh:[174400,160600,202200,156500,228200,281500,165800,136100,176400,159700,156600,146100] },
+  2023: { nm3:[1954322,1833010,2039366,1653081,2093160,1960944,1722865,1278362,1820871,1870301,1804750,1498930], kwh:[181900,243600,306100,237700,239500,173900,154300,113600,172800,176600,168400,209600] },
+  2024: { nm3:[1841853,1861869,1987545,1809997,1961978,1667899,1751142,1248337,1941821,1966739,1871789,726455], kwh:[158400,166500,173700,161100,181800,152300,143100,122400,186000,176300,160500,124200] },
+  2025: { nm3:[1496399,1438193,1511394,1605335,1746114,1754441,1957636,956419,1856727,1918714,1627173,815707], kwh:[220300,205000,141400,153800,153700,156500,176000,90200,173400,187000,153500,69865] },
+  2026: { nm3:[1367636,1265101,1385681,1454898,1376853,null,null,null,null,null,null,null], kwh:[145100,130600,147300,137600,143000,null,null,null,null,null,null,null] },
+};
+const STORAGE_KEY = "aria-compressa-kpi-v1";
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+const fmtInt = (n) => (n==null||isNaN(n)) ? "—" : Number(n).toLocaleString("it-IT",{maximumFractionDigits:0});
+const fmtKpi = (n) => (n==null||isNaN(n)) ? "—" : Number(n).toLocaleString("it-IT",{minimumFractionDigits:4,maximumFractionDigits:4});
+const fmtPct = (n) => (n==null||isNaN(n)) ? "—" : (n>=0?"+":"")+Number(n).toLocaleString("it-IT",{minimumFractionDigits:1,maximumFractionDigits:1})+"%";
+const fmtCompact = (n) => { if(n==null||isNaN(n))return "—"; if(Math.abs(n)>=1e6)return (n/1e6).toLocaleString("it-IT",{maximumFractionDigits:2})+" M"; if(Math.abs(n)>=1e3)return (n/1e3).toLocaleString("it-IT",{maximumFractionDigits:0})+" k"; return fmtInt(n); };
+const parseNum = (s) => { if(s==null)return null; const t=String(s).trim().replace(/\s/g,"").replace(/\./g,"").replace(",","."); if(t==="")return null; const n=parseFloat(t); return isNaN(n)?null:n; };
+const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+const percentile = (sorted,p)=>{ if(!sorted.length)return 0; const idx=clamp((sorted.length-1)*p,0,sorted.length-1); const lo=Math.floor(idx),hi=Math.ceil(idx); return sorted[lo]+(sorted[hi]-sorted[lo])*(idx-lo); };
+
+const STOPS=[{t:0,c:[27,158,99]},{t:.5,c:[242,169,59]},{t:1,c:[214,69,63]}];
+const kpiColor=(t)=>{ t=clamp(t,0,1); let a=STOPS[0],b=STOPS[STOPS.length-1]; for(let i=0;i<STOPS.length-1;i++){if(t>=STOPS[i].t&&t<=STOPS[i+1].t){a=STOPS[i];b=STOPS[i+1];break;}} const f=(b.t-a.t)===0?0:(t-a.t)/(b.t-a.t); const rgb=a.c.map((v,i)=>Math.round(v+(b.c[i]-v)*f)); return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; };
+const textOn=(t)=>{ const m=kpiColor(t).match(/\d+/g).map(Number); const lum=(0.299*m[0]+0.587*m[1]+0.114*m[2])/255; return lum>0.62?"#0B1A23":"#ffffff"; };
+
+const tick = { fontSize:11, fill:"#5A6F78", fontFamily:"'JetBrains Mono', monospace" };
+
+function App(){
+  const [data,setData]=useState(null);
+  const [ready,setReady]=useState(false);
+  const [section,setSection]=useState("panoramica");
+  const [year,setYear]=useState(2026);
+  const [editYear,setEditYear]=useState(2026);
+  const [drafts,setDrafts]=useState({});
+  const [saveState,setSaveState]=useState("idle");
+  const [sel,setSel]=useState(null);
+  const saveTimer=useRef(null);
+
+  useEffect(()=>{
+    let loaded=null;
+    try{ const raw=localStorage.getItem(STORAGE_KEY); if(raw) loaded=JSON.parse(raw); }catch(e){}
+    if(!loaded){ loaded=clone(SEED); try{localStorage.setItem(STORAGE_KEY,JSON.stringify(loaded));}catch(e){} }
+    setData(loaded);
+    const yrs=Object.keys(loaded).map(Number).sort((a,b)=>a-b);
+    setYear(yrs[yrs.length-1]); setEditYear(yrs[yrs.length-1]); setReady(true);
+  },[]);
+
+  const persist=(next)=>{
+    setData(next); setSaveState("saving");
+    try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(next)); }catch(e){}
+    if(saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current=setTimeout(()=>{ setSaveState("saved"); setTimeout(()=>setSaveState("idle"),1500); },200);
+  };
+
+  const years=useMemo(()=>data?Object.keys(data).map(Number).sort((a,b)=>a-b):[],[data]);
+
+  const validMonths=(y)=>{ const idx=[]; for(let m=0;m<12;m++) if(data[y].nm3[m]!=null&&data[y].kwh[m]!=null) idx.push(m); return idx; };
+  const sumKey=(y,key,idxs)=>(idxs||validMonths(y)).reduce((s,m)=>s+(data[y][key][m]||0),0);
+  const annualKpi=(y,idxs)=>{ const nm=sumKey(y,"nm3",idxs),kw=sumKey(y,"kwh",idxs); return nm>0?kw/nm:null; };
+  const monthKpi=(y,m)=>{ const nm=data[y].nm3[m],kw=data[y].kwh[m]; return (nm!=null&&kw!=null&&nm>0)?kw/nm:null; };
+
+  const kpiDomain=useMemo(()=>{
+    if(!data) return [0.07,0.14];
+    const all=[]; years.forEach(y=>MESI.forEach((_,m)=>{const k=monthKpi(y,m); if(k!=null)all.push(k);}));
+    all.sort((a,b)=>a-b); return [percentile(all,0.08),percentile(all,0.92)];
+  },[data,years]);
+  const tOf=(k)=>(k==null?null:(k-kpiDomain[0])/(kpiDomain[1]-kpiDomain[0]));
+
+  if(!ready) return <div id="boot">Caricamento dati…</div>;
+
+  const isPartial=validMonths(year).length<12;
+
+  const deltaInfo=(()=>{
+    const prev=year-1; if(!data[prev])return null;
+    const vmCur=validMonths(year); const partial=vmCur.length<12;
+    const idxs=partial?vmCur.filter(m=>data[prev].nm3[m]!=null&&data[prev].kwh[m]!=null):null;
+    const cur=annualKpi(year,partial?vmCur:null); const pr=annualKpi(prev,partial?idxs:null);
+    if(cur==null||pr==null)return null;
+    return { delta:((cur-pr)/pr)*100, ytd:partial, n:vmCur.length };
+  })();
+
+  const annualSeries=years.map(y=>({ year:y,label:String(y),kpi:annualKpi(y),nm3:sumKey(y,"nm3"),kwh:sumKey(y,"kwh"),partial:validMonths(y).length<12,n:validMonths(y).length }));
+  const monthlyAvg=MESI.map((_,m)=>{ const v=years.map(y=>monthKpi(y,m)).filter(x=>x!=null); return v.length?v.reduce((a,b)=>a+b,0)/v.length:null; });
+  const monthlyDetail=MESI.map((mese,m)=>({ mese,kpi:monthKpi(year,m),media:monthlyAvg[m],nm3:data[year].nm3[m],kwh:data[year].kwh[m] }));
+
+  const allMonths=[]; years.forEach(y=>MESI.forEach((_,m)=>{const k=monthKpi(y,m); if(k!=null)allMonths.push({year:y,m,kpi:k});}));
+  const worst=[...allMonths].sort((a,b)=>b.kpi-a.kpi).slice(0,6);
+
+  const completeYears=annualSeries.filter(s=>!s.partial);
+  const ranked=(completeYears.length?completeYears:annualSeries).filter(s=>s.kpi!=null);
+  const bestY=ranked.reduce((a,b)=>(b.kpi<a.kpi?b:a),ranked[0]);
+  const worstY=ranked.reduce((a,b)=>(b.kpi>a.kpi?b:a),ranked[0]);
+
+  const inputVal=(m,field)=>{ const k=`${m}-${field}`; if(drafts[k]!==undefined)return drafts[k]; const v=data[editYear][field][m]; return v==null?"":String(v); };
+  const onDraft=(m,field,val)=>setDrafts(d=>({...d,[`${m}-${field}`]:val}));
+  const commit=(m,field)=>{ const k=`${m}-${field}`; if(drafts[k]===undefined)return; const v=parseNum(drafts[k]); const next=clone(data); next[editYear][field][m]=v; setDrafts(d=>{const c={...d};delete c[k];return c;}); persist(next); };
+  const switchEditYear=(y)=>{ setEditYear(y); setDrafts({}); };
+  const resetYear=()=>{ if(!SEED[editYear])return; const next=clone(data); next[editYear]=clone(SEED[editYear]); setDrafts({}); persist(next); };
+  const addYear=()=>{ const ny=Math.max(...years)+1; const next=clone(data); next[ny]={nm3:Array(12).fill(null),kwh:Array(12).fill(null)}; persist(next); setEditYear(ny); setYear(ny); setDrafts({}); };
+
+  const exportData=()=>{
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob); const a=document.createElement("a");
+    a.href=url; a.download=`aria-compressa-backup-${new Date().toISOString().slice(0,10)}.json`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  const importData=(e)=>{
+    const f=e.target.files&&e.target.files[0]; if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{ try{ const obj=JSON.parse(r.result);
+      if(!obj||typeof obj!=="object")throw 0;
+      Object.keys(obj).forEach(y=>{ if(!obj[y].nm3||!obj[y].kwh)throw 0; });
+      persist(obj); const yrs=Object.keys(obj).map(Number).sort((a,b)=>a-b);
+      setEditYear(yrs[yrs.length-1]); setYear(yrs[yrs.length-1]);
+    }catch(err){ alert("File di backup non valido."); } };
+    r.readAsText(f); e.target.value="";
+  };
+
+  const Trend=({value,goodWhenDown=true})=>{
+    if(value==null)return <span className="trend trend--flat">—</span>;
+    const improving=goodWhenDown?value<0:value>0;
+    return <span className={`trend ${improving?"trend--good":"trend--bad"}`}>{improving?"▼":"▲"} {fmtPct(value)}</span>;
+  };
+
+  return (
+    <div className="app">
+      <header className="hd">
+        <div className="hd__row">
+          <div className="hd__brand">
+            <div className="hd__mark">≋</div>
+            <div>
+              <div className="hd__eyebrow">Impianto aria compressa · monitoraggio efficienza</div>
+              <h1 className="hd__title">Andamento KPI compressori</h1>
+            </div>
+          </div>
+          <div className="hd__meta">
+            <div className="hd__kpiDef">KPI = <b>kWh / Nm³</b> · più basso = più efficiente</div>
+            <label className="ysel"><span>Anno</span>
+              <select value={year} onChange={e=>{setYear(Number(e.target.value));setSel(null);}}>
+                {years.slice().reverse().map(y=><option key={y} value={y}>{y}</option>)}
+              </select>
+            </label>
+          </div>
+        </div>
+        <nav className="nav">
+          {[["panoramica","Panoramica"],["heatmap","Heatmap & criticità"],["inserimento","Inserimento dati"]].map(([id,lbl])=>(
+            <button key={id} className={`nav__btn ${section===id?"is-active":""}`} onClick={()=>setSection(id)}>{lbl}</button>
+          ))}
+        </nav>
+      </header>
+
+      <main className="main">
+        {section==="panoramica" && <>
+          <section className="cards">
+            <Card eyebrow={`Nm³ ${isPartial?"(YTD)":"totali"} · ${year}`} value={fmtCompact(sumKey(year,"nm3"))} sub={`${fmtInt(sumKey(year,"nm3"))} Nm³`} accent="air" />
+            <Card eyebrow={`kWh ${isPartial?"(YTD)":"totali"} · ${year}`} value={fmtCompact(sumKey(year,"kwh"))} sub={`${fmtInt(sumKey(year,"kwh"))} kWh`} accent="energy" />
+            <Card eyebrow={`KPI ${isPartial?"YTD":"annuale"} · ${year}`} value={fmtKpi(annualKpi(year))} sub="kWh / Nm³" accent="petrol"
+              chip={annualKpi(year)!=null?<span className="dot" style={{background:kpiColor(tOf(annualKpi(year)))}} />:null} />
+            <Card eyebrow={deltaInfo&&deltaInfo.ytd?`Δ KPI vs ${year-1} (YTD ${deltaInfo.n}m)`:`Δ KPI vs ${year-1}`}
+              value={deltaInfo?<Trend value={deltaInfo.delta} />:"—"}
+              sub={deltaInfo?(deltaInfo.delta<0?"efficienza in miglioramento":"efficienza in peggioramento"):"dato non disponibile"} accent="plain" />
+          </section>
+
+          <section className="insight">
+            <span className="insight__tag">Sintesi</span>
+            <span>Anno più efficiente <b>{bestY&&bestY.year}</b> ({fmtKpi(bestY&&bestY.kpi)})</span><span className="sep">·</span>
+            <span>Più critico <b>{worstY&&worstY.year}</b> ({fmtKpi(worstY&&worstY.kpi)})</span><span className="sep">·</span>
+            <span>Mese peggiore <b>{MESI_FULL[worst[0].m]} {worst[0].year}</b> ({fmtKpi(worst[0].kpi)})</span>
+          </section>
+
+          <section className="grid2">
+            <Panel title="Andamento KPI annuale" hint="Tocca un punto per impostare l'anno">
+              <div className="chart" style={{height:290}}>
+                <ResponsiveContainer>
+                  <LineChart data={annualSeries} margin={{top:10,right:16,bottom:4,left:4}} onClick={e=>{if(e&&e.activeLabel){setYear(Number(e.activeLabel));setSel(null);}}}>
+                    <CartesianGrid stroke="#E2E8EB" vertical={false} />
+                    <XAxis dataKey="label" tick={tick} axisLine={{stroke:"#CBD5DA"}} tickLine={false} />
+                    <YAxis tick={tick} axisLine={false} tickLine={false} width={48} tickFormatter={v=>v.toFixed(3).replace(".",",")} />
+                    <Tooltip content={<KpiTip />} />
+                    <Line type="monotone" dataKey="kpi" stroke="#0E7C86" strokeWidth={2.5} dot={p=><CDot {...p} cy_year={year} domain={kpiDomain} />} activeDot={{r:6,fill:"#0E7C86"}} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </Panel>
+            <Panel title="Totali annuali · Nm³ vs kWh">
+              <div className="chart" style={{height:290}}>
+                <ResponsiveContainer>
+                  <ComposedChart data={annualSeries} margin={{top:10,right:8,bottom:4,left:4}}>
+                    <CartesianGrid stroke="#E2E8EB" vertical={false} />
+                    <XAxis dataKey="label" tick={tick} axisLine={{stroke:"#CBD5DA"}} tickLine={false} />
+                    <YAxis yAxisId="l" tick={tick} axisLine={false} tickLine={false} width={44} tickFormatter={v=>(v/1e6).toFixed(0)+"M"} />
+                    <YAxis yAxisId="r" orientation="right" tick={tick} axisLine={false} tickLine={false} width={40} tickFormatter={v=>(v/1e3).toFixed(0)+"k"} />
+                    <Tooltip content={<TotTip />} />
+                    <Legend wrapperStyle={{fontSize:11,fontFamily:"Inter"}} />
+                    <Bar yAxisId="l" dataKey="nm3" name="Nm³" fill="#22A3B0" radius={[3,3,0,0]} maxBarSize={26} />
+                    <Bar yAxisId="r" dataKey="kwh" name="kWh" fill="#E8833A" radius={[3,3,0,0]} maxBarSize={26} />
+                  </ComposedChart>
+                </ResponsiveContainer>
+              </div>
+            </Panel>
+          </section>
+
+          <Panel title={`Dettaglio mensile · ${year}`} hint="Barre = KPI del mese (colore = efficienza) · linea = media storica">
+            <div className="chart" style={{height:300}}>
+              <ResponsiveContainer>
+                <ComposedChart data={monthlyDetail} margin={{top:10,right:16,bottom:4,left:4}}>
+                  <CartesianGrid stroke="#E2E8EB" vertical={false} />
+                  <XAxis dataKey="mese" tick={tick} axisLine={{stroke:"#CBD5DA"}} tickLine={false} />
+                  <YAxis tick={tick} axisLine={false} tickLine={false} width={48} tickFormatter={v=>v.toFixed(3).replace(".",",")} domain={["auto","auto"]} />
+                  <Tooltip content={<MonthTip />} />
+                  <Bar dataKey="kpi" name="KPI mese" radius={[3,3,0,0]} maxBarSize={46}>
+                    {monthlyDetail.map((d,i)=><Cell key={i} fill={d.kpi==null?"#E6ECEE":kpiColor(tOf(d.kpi))} />)}
+                  </Bar>
+                  <Line type="monotone" dataKey="media" name="Media storica" stroke="#0B1A23" strokeWidth={1.6} strokeDasharray="5 4" dot={false} />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+          </Panel>
+        </>}
+
+        {section==="heatmap" && <>
+          <Panel title="Mappa di efficienza · KPI per anno e mese" hint="Ogni cella = kWh/Nm³ del mese. Verde = efficiente, rosso = critico. Tocca una cella per il dettaglio.">
+            <div className="hmWrap">
+              <table className="hm">
+                <thead><tr><th className="hm__corner">Anno</th>{MESI.map(m=><th key={m} className="hm__mh">{m}</th>)}<th className="hm__yh">KPI anno</th></tr></thead>
+                <tbody>
+                  {years.slice().reverse().map(y=>(
+                    <tr key={y}>
+                      <th className="hm__yl">{y}</th>
+                      {MESI.map((_,m)=>{ const k=monthKpi(y,m); const t=tOf(k); const isSel=sel&&sel.year===y&&sel.month===m;
+                        return <td key={m} className={`hm__cell ${k==null?"is-empty":""} ${isSel?"is-sel":""}`} style={k==null?{}:{background:kpiColor(t),color:textOn(t)}} onClick={()=>k!=null&&setSel({year:y,month:m})}>{k==null?"":fmtKpi(k)}</td>;
+                      })}
+                      <td className="hm__yv" style={annualKpi(y)!=null?{color:kpiColor(tOf(annualKpi(y)))}:{}}>{fmtKpi(annualKpi(y))}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="legend"><span>Più efficiente</span><div className="legend__bar" /><span>Più critico</span><span className="legend__rng">{fmtKpi(kpiDomain[0])} → {fmtKpi(kpiDomain[1])}</span></div>
+            {sel && (()=>{ const k=monthKpi(sel.year,sel.month); const rank=[...allMonths].sort((a,b)=>b.kpi-a.kpi).findIndex(x=>x.year===sel.year&&x.m===sel.month)+1;
+              return <div className="detail"><div className="detail__h">{MESI_FULL[sel.month]} {sel.year}</div>
+                <div className="detail__g">
+                  <Mini label="Nm³" v={fmtInt(data[sel.year].nm3[sel.month])} />
+                  <Mini label="kWh" v={fmtInt(data[sel.year].kwh[sel.month])} />
+                  <Mini label="KPI" v={fmtKpi(k)} swatch={kpiColor(tOf(k))} />
+                  <Mini label="Posizione criticità" v={`${rank}° su ${allMonths.length}`} />
+                </div></div>;
+            })()}
+          </Panel>
+
+          <section className="grid2">
+            <Panel title="Mesi più critici (storico)" hint="KPI più alti registrati">
+              <ul className="worst">
+                {worst.map((w,i)=>(
+                  <li key={i} className="worst__row" onClick={()=>setSel({year:w.year,month:w.m})}>
+                    <span className="worst__rk">{i+1}</span>
+                    <span className="worst__lbl">{MESI_FULL[w.m]} <b>{w.year}</b></span>
+                    <span className="worst__track"><span className="worst__fill" style={{width:`${clamp(tOf(w.kpi)*100,6,100)}%`,background:kpiColor(tOf(w.kpi))}} /></span>
+                    <span className="worst__val">{fmtKpi(w.kpi)}</span>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+            <Panel title="Profilo mensile medio" hint="Quali mesi sono strutturalmente più critici">
+              <div className="chart" style={{height:240}}>
+                <ResponsiveContainer>
+                  <ComposedChart data={MESI.map((m,i)=>({mese:m,media:monthlyAvg[i]}))} margin={{top:8,right:12,bottom:4,left:4}}>
+                    <CartesianGrid stroke="#E2E8EB" vertical={false} />
+                    <XAxis dataKey="mese" tick={tick} axisLine={{stroke:"#CBD5DA"}} tickLine={false} />
+                    <YAxis tick={tick} axisLine={false} tickLine={false} width={48} tickFormatter={v=>v.toFixed(3).replace(".",",")} domain={["auto","auto"]} />
+                    <Tooltip content={<AvgTip />} />
+                    <Bar dataKey="media" name="KPI medio" radius={[3,3,0,0]} maxBarSize={40}>
+                      {monthlyAvg.map((v,i)=><Cell key={i} fill={v==null?"#E6ECEE":kpiColor(tOf(v))} />)}
+                    </Bar>
+                  </ComposedChart>
+                </ResponsiveContainer>
+              </div>
+            </Panel>
+          </section>
+        </>}
+
+        {section==="inserimento" &&
+          <Panel title="Inserimento dati mensili" hint="Inserisci Nm³ e kWh per ogni mese. Il KPI si calcola da solo e i dati restano salvati sul dispositivo."
+            right={
+              <div className="save">
+                <label className="ysel ysel--sm"><span>Anno</span>
+                  <select value={editYear} onChange={e=>switchEditYear(Number(e.target.value))}>{years.slice().reverse().map(y=><option key={y} value={y}>{y}</option>)}</select>
+                </label>
+                <button className="btn btn--ghost" onClick={addYear}>+ Anno</button>
+                <button className="btn btn--petrol" onClick={exportData}>↓ Backup</button>
+                <label className="btn btn--ghost">↑ Ripristina<input type="file" accept="application/json,.json" onChange={importData} style={{display:"none"}} /></label>
+                <span className={`saveTag saveTag--${saveState}`}>{saveState==="saving"?"Salvataggio…":saveState==="saved"?"✓ Salvato":"Salvataggio automatico"}</span>
+              </div>
+            }>
+            <div className="entry">
+              <table className="etab">
+                <thead><tr><th>Mese</th><th>Nm³</th><th>kWh</th><th>KPI (kWh/Nm³)</th></tr></thead>
+                <tbody>
+                  {MESI_FULL.map((mese,m)=>{ const k=monthKpi(editYear,m);
+                    return <tr key={m}>
+                      <td className="etab__mese">{mese}</td>
+                      <td><input className="inp" inputMode="numeric" value={inputVal(m,"nm3")} onChange={e=>onDraft(m,"nm3",e.target.value)} onBlur={()=>commit(m,"nm3")} placeholder="—" /></td>
+                      <td><input className="inp" inputMode="numeric" value={inputVal(m,"kwh")} onChange={e=>onDraft(m,"kwh",e.target.value)} onBlur={()=>commit(m,"kwh")} placeholder="—" /></td>
+                      <td className="etab__kpi">{k==null?<span className="etab__na">—</span>:<span className="etab__chip"><span className="dot" style={{background:kpiColor(tOf(k))}} />{fmtKpi(k)}</span>}</td>
+                    </tr>;
+                  })}
+                </tbody>
+                <tfoot><tr>
+                  <td className="etab__mese">Totale {editYear}</td>
+                  <td className="etab__tot">{fmtInt(sumKey(editYear,"nm3"))}</td>
+                  <td className="etab__tot">{fmtInt(sumKey(editYear,"kwh"))}</td>
+                  <td className="etab__kpi"><span className="etab__chip"><span className="dot" style={annualKpi(editYear)!=null?{background:kpiColor(tOf(annualKpi(editYear)))}:{}} />{fmtKpi(annualKpi(editYear))}</span></td>
+                </tr></tfoot>
+              </table>
+              <div className="entry__foot">
+                <p className="entry__note">Puoi incollare valori con i punti delle migliaia (es. <code>1.367.636</code>). Lascia vuoto un mese non ancora rilevato. Usa <b>Backup</b> ogni tanto per salvare una copia dei dati nei File.</p>
+                {SEED[editYear] && <button className="btn btn--ghost" onClick={resetYear}>Ripristina dati originali {editYear}</button>}
+              </div>
+            </div>
+          </Panel>
+        }
+      </main>
+
+      <footer className="ft">Dashboard efficienza aria compressa · KPI = kWh / Nm³ · dati salvati sul dispositivo, persistono tra le sessioni</footer>
+    </div>
+  );
+}
+
+function Card({eyebrow,value,sub,accent="plain",chip}){
+  return <div className={`card card--${accent}`}><div className="card__eyebrow">{eyebrow}</div><div className="card__value">{value}{chip}</div><div className="card__sub">{sub}</div></div>;
+}
+function Panel({title,hint,right,children}){
+  return <section className="panel"><div className="panel__hd"><div><h2 className="panel__title">{title}</h2>{hint&&<p className="panel__hint">{hint}</p>}</div>{right}</div>{children}</section>;
+}
+function Mini({label,v,swatch}){
+  return <div className="mini"><div className="mini__l">{label}</div><div className="mini__v">{swatch&&<span className="dot" style={{background:swatch}} />}{v}</div></div>;
+}
+function CDot(props){
+  const {cx,cy,payload,domain,cy_year}=props;
+  if(cx==null||!payload||payload.kpi==null)return null;
+  const t=(payload.kpi-domain[0])/(domain[1]-domain[0]);
+  return <circle cx={cx} cy={cy} r={payload.year===cy_year?6:4.5} fill={kpiColor(clamp(t,0,1))} stroke="#fff" strokeWidth={1.5} />;
+}
+const tipBox={background:"#0B1A23",border:"none",borderRadius:8,padding:"9px 11px",color:"#fff",fontFamily:"Inter, sans-serif",fontSize:12,boxShadow:"0 8px 24px rgba(0,0,0,.18)"};
+function KpiTip({active,payload}){ if(!active||!payload||!payload.length)return null; const d=payload[0].payload; return <div style={tipBox}><b>{d.year}</b>{d.partial?` · ${d.n} mesi`:""}<br/>KPI: <b>{fmtKpi(d.kpi)}</b></div>; }
+function TotTip({active,payload}){ if(!active||!payload||!payload.length)return null; const d=payload[0].payload; return <div style={tipBox}><b>{d.year}</b>{d.partial?` · ${d.n} mesi`:""}<br/>Nm³: <b>{fmtInt(d.nm3)}</b><br/>kWh: <b>{fmtInt(d.kwh)}</b></div>; }
+function MonthTip({active,payload}){ if(!active||!payload||!payload.length)return null; const d=payload[0].payload; return <div style={tipBox}><b>{d.mese}</b><br/>KPI: <b>{fmtKpi(d.kpi)}</b><br/>Media storica: {fmtKpi(d.media)}<br/>Nm³: {fmtInt(d.nm3)} · kWh: {fmtInt(d.kwh)}</div>; }
+function AvgTip({active,payload}){ if(!active||!payload||!payload.length)return null; const d=payload[0].payload; return <div style={tipBox}><b>{d.mese}</b><br/>KPI medio: <b>{fmtKpi(d.media)}</b></div>; }
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
